@@ -1,0 +1,36 @@
+{
+	"name": "workspace",
+	"private": true,
+	"workspaces": [
+		"apps/*",
+		"packages/*"
+	],
+	"type": "module",
+	"scripts": {
+		"dev": "turbo run dev",
+		"build": "turbo run build",
+		"check-types": "turbo run check-types",
+		"dev:native": "turbo run dev -F native",
+		"dev:web": "turbo run dev -F web",
+		"dev:server": "turbo run dev -F server",
+		"db:push": "turbo run db:push -F @workspace/db",
+		"db:studio": "turbo run db:studio -F @workspace/db",
+		"db:generate": "turbo run db:generate -F @workspace/db",
+		"db:migrate": "turbo run db:migrate -F @workspace/db",
+		"check": "biome check --write .",
+		"test": "pnpm --filter @workspace/sdk test"
+	},
+	"dependencies": {
+		"@workspace/env": "workspace:*",
+		"dotenv": "catalog:",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.6",
+		"@types/node": "^22.20.1",
+		"@workspace/config": "workspace:*",
+		"turbo": "^2.10.7",
+		"typescript": "^6.0.3"
+	},
+	"packageManager": "pnpm@10.33.3"
+}

@@ -1,0 +1,55 @@
+@import "@workspace/ui/globals.css";
+@source "../node_modules/streamdown/dist/*.js";
+
+.orbit-fallback {
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(
+			circle at 50% 48%,
+			rgba(124, 92, 255, 0.35),
+			transparent 42%
+		),
+		radial-gradient(
+			circle at 30% 20%,
+			rgba(34, 211, 238, 0.18),
+			transparent 35%
+		),
+		#05030d;
+	overflow: hidden;
+}
+
+.orbit-fallback::before,
+.orbit-fallback::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 48%;
+	border: 1px solid rgba(165, 243, 252, 0.28);
+	border-radius: 999px;
+	animation: orbit-spin 18s linear infinite;
+}
+
+.orbit-fallback::before {
+	width: min(70vw, 28rem);
+	height: min(70vw, 28rem);
+	margin: calc(min(70vw, 28rem) / -2) 0 0 calc(min(70vw, 28rem) / -2);
+}
+
+.orbit-fallback::after {
+	width: min(92vw, 38rem);
+	height: min(52vw, 22rem);
+	margin: calc(min(52vw, 22rem) / -2) 0 0 calc(min(92vw, 38rem) / -2);
+	animation-duration: 26s;
+	animation-direction: reverse;
+	border-color: rgba(196, 181, 253, 0.25);
+}
+
+@keyframes orbit-spin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}

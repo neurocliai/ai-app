@@ -1,0 +1,49 @@
+{
+	"name": "web",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev --port 3001",
+		"build": "next build",
+		"check-types": "tsc --noEmit",
+		"start": "next start"
+	},
+	"dependencies": {
+		"@ai-sdk/react": "catalog:",
+		"@orpc/client": "catalog:",
+		"@orpc/server": "catalog:",
+		"@orpc/tanstack-query": "catalog:",
+		"@swc/helpers": "^0.5.23",
+		"@tanstack/react-form": "catalog:",
+		"@tanstack/react-query": "catalog:",
+		"@workspace/api": "workspace:*",
+		"@workspace/env": "workspace:*",
+		"@workspace/ui": "workspace:*",
+		"ai": "catalog:",
+		"babel-plugin-react-compiler": "^1.0.0",
+		"better-auth": "catalog:",
+		"dotenv": "catalog:",
+		"lucide-react": "catalog:",
+		"next": "^16.3.0",
+		"next-themes": "catalog:",
+		"react": "^19.2.8",
+		"react-dom": "^19.2.8",
+		"sonner": "catalog:",
+		"streamdown": "^2.5.0",
+		"three": "^0.180.0",
+		"@react-three/fiber": "^9.4.0",
+		"@react-three/drei": "^10.7.6",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@tailwindcss/postcss": "catalog:",
+		"@tanstack/react-query-devtools": "^5.101.4",
+		"@types/node": "^20.19.43",
+		"@types/react": "^19.2.17",
+		"@types/react-dom": "catalog:",
+		"@types/three": "^0.180.0",
+		"@workspace/config": "workspace:*",
+		"tailwindcss": "catalog:",
+		"typescript": "^6.0.3"
+	}
+}

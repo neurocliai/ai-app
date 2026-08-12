@@ -1,0 +1,26 @@
+{
+	"expo": {
+		"scheme": "orbit",
+		"userInterfaceStyle": "automatic",
+		"orientation": "default",
+		"web": {
+			"bundler": "metro"
+		},
+		"name": "Orbit",
+		"slug": "orbit",
+		"plugins": [
+			"expo-font",
+			[
+				"expo-image-picker",
+				{
+					"photosPermission": "Orbit uses your photos to generate queries from what you see.",
+					"cameraPermission": "Orbit uses the camera so a sighting can compile a query."
+				}
+			]
+		],
+		"experiments": {
+			"typedRoutes": true,
+			"reactCompiler": true
+		}
+	}
+}
