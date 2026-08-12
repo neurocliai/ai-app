@@ -1,0 +1,23 @@
+import "dotenv/config";
+import { createEnv } from "@t3-oss/env-core";
+import { z } from "zod";
+
+export const env = createEnv({
+	server: {
+		DATABASE_URL: z.string().min(1),
+		BETTER_AUTH_SECRET: z.string().min(32),
+		BETTER_AUTH_URL: z.url(),
+		CORS_ORIGIN: z.url(),
+		NODE_ENV: z
+			.enum(["development", "production", "test"])
+			.default("development"),
+		MISTRAL_API_KEY: z.string().optional(),
+		MISTRAL_VISION_MODEL: z.string().default("mistral-small-latest"),
+		MISTRAL_CHAT_MODEL: z.string().default("mistral-small-latest"),
+		MISTRAL_EMBED_MODEL: z.string().default("mistral-embed"),
+		CHROMA_URL: z.url().optional(),
+	},
+	runtimeEnv: process.env,
+	skipValidation: !!process.env.SKIP_ENV_VALIDATION,
+	emptyStringAsUndefined: true,
+});

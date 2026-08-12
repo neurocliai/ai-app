@@ -1,0 +1,31 @@
+{
+	"name": "@workspace/api",
+	"type": "module",
+	"exports": {
+		".": {
+			"default": "./src/index.ts"
+		},
+		"./*": {
+			"default": "./src/*.ts"
+		}
+	},
+	"scripts": {},
+	"dependencies": {
+		"@orpc/client": "catalog:",
+		"@orpc/openapi": "catalog:",
+		"@orpc/server": "catalog:",
+		"@orpc/zod": "catalog:",
+		"@workspace/auth": "workspace:*",
+		"@workspace/db": "workspace:*",
+		"@workspace/env": "workspace:*",
+		"@workspace/sdk": "workspace:*",
+		"dotenv": "catalog:",
+		"drizzle-orm": "^0.45.2",
+		"zod": "catalog:"
+	},
+	"devDependencies": {
+		"@workspace/config": "workspace:*",
+		"hono": "catalog:",
+		"typescript": "^6.0.3"
+	}
+}
